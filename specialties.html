@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lavida Heart - Specialties</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #f9f9f9; color: #333; line-height: 1.6; }
+    header { background: #b30000; color: white; padding: 15px 20px; text-align: center; }
+    nav { display: flex; justify-content: center; background: #fff; padding: 10px; border-bottom: 2px solid #b30000; }
+    nav a { margin: 0 15px; text-decoration: none; color: #b30000; font-weight: bold; }
+    nav a:hover { color: #000; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 20px; }
+    h2 { text-align: center; margin-bottom: 20px; color: #b30000; }
+
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 30px; 
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease-in-out;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-content { padding: 15px; }
+    .card-content h3 { color: #b30000; margin-bottom: 10px; }
+    .card-content p { margin-bottom: 10px; }
+    .card-content ul { margin-left: 20px; list-style: disc; }
+    .card-content li { margin-bottom: 5px; }
+    footer { background: #b30000; color: white; text-align: center; padding: 15px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Specialties</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="specialties.html">Specialties</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+
+  <div class="container">
+    <h2>Advanced Cardiac Services</h2>
+    <div class="grid">
+      
+      <!-- Echocardiogram -->
+      <div class="card">
+        <img src="sp1.jpeg" alt="Echocardiogram">
+        <div class="card-content">
+          <h3>Echocardiogram</h3>
+          <p>
+            A painless ultrasound test that uses sound waves to produce images 
+            of your heart. It helps evaluate heart chambers, valves, and blood flow.
+          </p>
+          <ul>
+            <li>Detects heart diseases early</li>
+            <li>Non-invasive and safe</li>
+            <li>Provides real-time results</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Carotid Doppler -->
+      <div class="card">
+        <img src="sp2.jpg" alt="Carotid Doppler">
+        <div class="card-content">
+          <h3>Carotid Doppler</h3>
+          <p>
+            This test uses sound waves to examine blood flow through the carotid arteries. 
+            It helps identify blockages that may lead to strokes.
+          </p>
+          <ul>
+            <li>Assesses stroke risk</li>
+            <li>Quick and non-invasive</li>
+            <li>Helps guide treatments</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Electrocardiogram -->
+      <div class="card">
+        <img src="sp3.jpg" alt="Electrocardiogram">
+        <div class="card-content">
+          <h3>Electrocardiogram (ECG)</h3>
+          <p>
+            A simple, fast test that records your heart’s electrical activity. 
+            It shows how fast or slow your heart is beating.
+          </p>
+          <ul>
+            <li>Detects irregular heart rhythms</li>
+            <li>Identifies past heart attacks</li>
+            <li>Fast and reliable test</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 24-hour Holter Monitor -->
+      <div class="card">
+        <img src="sp4.jpg" alt="24 Hour Holter Monitor">
+        <div class="card-content">
+          <h3>24-Hour Holter Monitor</h3>
+          <p>
+            A portable device worn for 24 hours that continuously records 
+            your heart’s rhythm to detect irregularities.
+          </p>
+          <ul>
+            <li>Continuous monitoring</li>
+            <li>Detects hidden arrhythmias</li>
+            <li>Improves diagnosis accuracy</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 24-hour Ambulatory BP Monitor -->
+      <div class="card">
+        <img src="sp5.jpeg" alt="Ambulatory BP Monitor">
+        <div class="card-content">
+          <h3>24-Hour Ambulatory BP Monitor</h3>
+          <p>
+            A device that measures your blood pressure at intervals over 24 hours 
+            while you go about normal activities.
+          </p>
+          <ul>
+            <li>Tracks real-life BP changes</li>
+            <li>Improves hypertension diagnosis</li>
+            <li>Guides treatment decisions</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Stress ECG -->
+      <div class="card">
+        <img src="SP6.jpeg" alt="Stress ECG">
+        <div class="card-content">
+          <h3>Stress ECG</h3>
+          <p>
+            A test that measures heart activity during exercise. 
+            It shows how well your heart responds to physical stress.
+          </p>
+          <ul>
+            <li>Evaluates blood flow</li>
+            <li>Detects coronary artery disease</li>
+            <li>Assesses exercise tolerance</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Lavida Heart. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+
+

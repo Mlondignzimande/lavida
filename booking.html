@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lavida Heart - Booking</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+    body { background:#f9f9f9; color:#333; }
+    header { background:#b30000; color:#fff; padding:15px; text-align:center; }
+    nav { display:flex; justify-content:center; background:#fff; padding:10px; border-bottom:2px solid #b30000; }
+    nav a { margin:0 15px; text-decoration:none; color:#b30000; font-weight:bold; }
+    nav a:hover { color:#000; }
+    .container { max-width:900px; margin:20px auto; padding:20px; }
+    h2,h3 { margin:15px 0; }
+    form { display:grid; gap:10px; margin-top:20px; }
+    input,select,textarea { padding:10px; border:1px solid #ccc; border-radius:5px; }
+    button { padding:10px; background:#b30000; color:#fff; border:none; cursor:pointer; }
+    button:hover { background:#800000; }
+
+    .calendar-controls { display:flex; gap:10px; margin-bottom:20px; }
+    .days { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+    .day { padding:10px; text-align:center; border-radius:5px; cursor:pointer; }
+    .available { background:#4CAF50; color:#fff; }
+    .unavailable { background:#999; color:#fff; text-decoration:line-through; cursor:not-allowed; }
+    .selected { border:2px solid #000; }
+
+    .slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px; margin-top:15px; }
+    .slot { padding:8px; border-radius:5px; text-align:center; cursor:pointer; }
+    .slot.available { background:#4CAF50; color:#fff; }
+    .slot.taken { background:#999; color:#fff; text-decoration:line-through; cursor:not-allowed; }
+    .slot.selected { border:2px solid #000; }
+  </style>
+</head>
+<body>
+  <header><h1>Lavida Heart - Appointment Booking</h1></header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="specialties.html">Specialties</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+
+  <div class="container">
+    <h2>Step 1: Select Date</h2>
+    <div class="calendar-controls">
+      <select id="year"></select>
+      <select id="month"></select>
+    </div>
+    <div id="days" class="days"></div>
+
+    <h2>Step 2: Select Service</h2>
+    <select id="service">
+      <option value="">Select Service</option>
+      <option value="ECG">Electrocardiogram (ECG)</option>
+      <option value="Echo">Echocardiogram</option>
+      <option value="Doppler">Carotid Doppler</option>
+      <option value="Holter">24-Hour Holter Monitor</option>
+      <option value="BP">24-Hour Ambulatory BP Monitor</option>
+      <option value="Stress">Stress ECG</option>
+    </select>
+
+    <h2>Step 3: Select a Time Slot</h2>
+    <div id="slots" class="slots"></div>
+
+    <h2>Step 4: Enter Your Details</h2>
+    <form id="bookingForm" method="POST" action="send_booking.php">
+      <input type="hidden" name="date" id="dateField">
+      <input type="hidden" name="time" id="timeField">
+      <input type="hidden" name="serviceHidden" id="serviceField">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <textarea name="message" placeholder="Optional message"></textarea>
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </div>
+
+  <footer><p>&copy; 2025 Lavida Heart. All rights reserved.</p></footer>
+
+  <script>
+    const yearSel = document.getElementById("year");
+    const monthSel = document.getElementById("month");
+    const daysDiv = document.getElementById("days");
+    const slotsDiv = document.getElementById("slots");
+    const dateField = document.getElementById("dateField");
+    const timeField = document.getElementById("timeField");
+    const serviceSel = document.getElementById("service");
+    const serviceField = document.getElementById("serviceField");
+
+    // Public holidays SA (2025 only sample, should expand for 2026–27)
+    const holidays = ["2025-01-01","2025-03-21","2025-04-18","2025-04-21","2025-04-27","2025-05-01","2025-06-16","2025-08-09","2025-09-24","2025-12-16","2025-12-25","2025-12-26"];
+
+    // Populate year and month
+    for(let y=2025;y<=2027;y++){ let opt=document.createElement("option"); opt.value=y; opt.textContent=y; yearSel.appendChild(opt); }
+    const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    months.forEach((m,i)=>{ let opt=document.createElement("option"); opt.value=i; opt.textContent=m; monthSel.appendChild(opt); });
+
+    yearSel.value=new Date().getFullYear();
+    monthSel.value=new Date().getMonth();
+
+    function renderDays(){
+      daysDiv.innerHTML="";
+      const year=+yearSel.value, month=+monthSel.value;
+      const last=new Date(year,month+1,0).getDate();
+      for(let d=1;d<=last;d++){
+        const date=new Date(year,month,d);
+        const div=document.createElement("div");
+        div.classList.add("day");
+        div.textContent=d;
+        const dateStr=date.toISOString().split("T")[0];
+        const weekday=date.getDay();
+        if(weekday===0||weekday===6||holidays.includes(dateStr)){
+          div.classList.add("unavailable");
+        } else {
+          div.classList.add("available");
+          div.addEventListener("click",()=>{
+            document.querySelectorAll(".day").forEach(dd=>dd.classList.remove("selected"));
+            div.classList.add("selected");
+            dateField.value=dateStr;
+            generateSlots(dateStr);
+          });
+        }
+        daysDiv.appendChild(div);
+      }
+    }
+
+    function generateSlots(dateStr){
+      slotsDiv.innerHTML="";
+      const start=8, end=16, interval=30;
+      for(let hour=start;hour<end;hour++){
+        for(let min=0;min<60;min+=interval){
+          const time=`${String(hour).padStart(2,"0")}:${String(min).padStart(2,"0")}`;
+          const slot=document.createElement("div");
+          slot.textContent=time;
+          slot.classList.add("slot","available");
+          slot.addEventListener("click",()=>{
+            document.querySelectorAll(".slot").forEach(s=>s.classList.remove("selected"));
+            slot.classList.add("selected");
+            timeField.value=time;
+          });
+          slotsDiv.appendChild(slot);
+        }
+      }
+    }
+
+    yearSel.addEventListener("change",renderDays);
+    monthSel.addEventListener("change",renderDays);
+    serviceSel.addEventListener("change",()=>{ serviceField.value=serviceSel.value; });
+
+    renderDays();
+  </script>
+</body>
+</html>
+
+
+
